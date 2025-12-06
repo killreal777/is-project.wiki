@@ -24,6 +24,8 @@ a Java/Spring Boot application for managing resource production, storage, and tr
 
 ## Phase 1
 
+[**Results**](https://github.com/killreal777/is-project/wiki/Refactoring-results:-Phase-1)
+
 ### 1.1 Extract OpenAPI from code
 
 **Problem:** API documentation is only generated when the application is running
