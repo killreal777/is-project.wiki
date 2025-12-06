@@ -17,6 +17,7 @@ a Java/Spring Boot application for managing resource production, storage, and tr
 
 - [Repository](https://github.com/killreal777/is-project)
 - [Project](https://github.com/users/killreal777/projects/3)
+- [Refactoring results: Phase 1](https://github.com/killreal777/is-project/wiki/Refactoring-results:-Phase-1)
 
 ---
 
