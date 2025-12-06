@@ -24,19 +24,19 @@ a Java/Spring Boot application for managing resource production, storage, and tr
 
 ## Phase 1
 
-### Extract OpenAPI from code
+### 1.1 Extract OpenAPI from code
 
 **Problem:** API documentation is only generated when the application is running
 
 **Goal:** Independent, up-to-date API documentation decoupled from code
 
-### Extract Database Migrations from Application
+### 1.2 Extract Database Migrations from Application
 
 **Problem:** Database migrations are executed during application startup
 
 **Goal:** Separation of responsibilities and control over migrations
 
-### Migrate Build System to Gradle
+### 1.3 Migrate Build System to Gradle
 
 **Problem:** Use of an outdated Maven build system
 
@@ -44,25 +44,25 @@ a Java/Spring Boot application for managing resource production, storage, and tr
 
 ## Phase 2
 
-### Rewrite Code from Java to Kotlin
+### 2.1 Rewrite Code from Java to Kotlin
 
 **Problem:** Outdated Java code with boilerplate
 
 **Goal:** Modern, safe, and concise code
 
-### Implement Type-Safe Configuration
+### 2.2 Implement Type-Safe Configuration
 
 **Problem:** Scattered `@Value` annotations throughout the code
 
 **Goal:** Centralized and safe configuration
 
-### Implement Structured Logging
+### 2.3 Implement Structured Logging
 
 **Problem:** Unstructured logs with string concatenation
 
 **Goal:** Machine-readable logs for monitoring
 
-### Update Dependencies
+### 2.4 Update Dependencies
 
 **Problem:** Outdated versions of Spring Boot and other libraries
 
@@ -70,19 +70,19 @@ a Java/Spring Boot application for managing resource production, storage, and tr
 
 ## Phase 3
 
-### Modularize with Spring Modulith
+### 3.1 Modularize with Spring Modulith
 
 **Problem:** Monolithic application structure
 
 **Goal:** Clear separation of responsibilities
 
-### Split Database into Schemas
+### 3.2 Split Database into Schemas
 
 **Problem:** Single database schema for the entire system
 
 **Goal:** Data isolation and reduced coupling
 
-### Optimize Docker Configuration
+### 3.3 Optimize Docker Configuration
 
 **Problem:** Complex local build and run process requiring installation of additional tools
 
