@@ -73,7 +73,7 @@ a Java/Spring Boot application for managing resource production, storage, and tr
 
 ## Phase 3
 
-### 3.1 Modularize with Spring Modulith
+### 3.1 Implement Modular Architecture with Spring Modulith
 
 **Problem:** Monolithic application structure
 
