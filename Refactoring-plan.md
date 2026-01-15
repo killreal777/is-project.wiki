@@ -4,89 +4,163 @@
 
 > Modernization of a legacy Java monolith into a maintainable Kotlin-based modular system
 
-## Project Overview
-
-This project involves a comprehensive refactoring of a **Space station information system** — 
+This project involves a comprehensive refactoring of a **Space station information system** —
 a Java/Spring Boot application for managing resource production, storage, and trade operations on a space station.
 
 **Original System:** Monolithic Java application
 
 **Goal System:** Modular Kotlin application
 
-**Links:** 
+**Links:**
 
 - [Repository](https://github.com/killreal777/is-project)
 - [Project](https://github.com/users/killreal777/projects/3)
-- [Refactoring results: Phase 1](https://github.com/killreal777/is-project/wiki/Refactoring-results:-Phase-1)
 
 ---
 
 # Refactoring Plan
 
-## Phase 1
-
-[**Results**](https://github.com/killreal777/is-project/wiki/Refactoring-results:-Phase-1)
+## Phase 1: Infrastructure Preparation
 
 ### 1.1 Extract OpenAPI from code
 
-**Problem:** API documentation is only generated when the application is running
+**Problem:**
+API documentation is only generated when the application is running, which makes it difficult for external developers and API clients to access the specification.
 
-**Goal:** Independent, up-to-date API documentation decoupled from code
+**Goal:**
+- Make API documentation available 24/7 without running the application
+- Provide public access to the API specification
+- Separate documentation from the runtime environment
+
+**Implementation:**
+Export OpenAPI specification to static files (YAML and HTML) and publish on GitHub Pages.
 
 ### 1.2 Extract Database Migrations from Application
 
-**Problem:** Database migrations are executed during application startup
+**Problem:**
+Flyway migrations are executed during application startup, which creates a dependency between application deployment and database migrations.
 
-**Goal:** Separation of responsibilities and control over migrations
+**Goal:**
+- Separate responsibilities: application and database migrations should run independently
+- Ensure explicit control over the migration process
+- Avoid issues when scaling (multiple application instances)
+
+**Implementation:**
+Add a separate Flyway service to `docker-compose.yml` to run migrations before the application starts.
 
 ### 1.3 Migrate Build System to Gradle
 
-**Problem:** Use of an outdated Maven build system
+**Problem:**
+Using Maven with XML configuration, which won't harmoniously combine with the subsequent transition to Kotlin.
 
-**Goal:** Modern and performant build system
+**Goal:**
+- Speed up build process (incremental compilation, build cache)
+- Get type-safe build configuration through Kotlin DSL
+- Simplify dependency management through version catalogs
+- Prepare for transition to Kotlin (unified tooling ecosystem)
 
-## Phase 2
+**Implementation:**
+Replace Maven with Gradle, using Kotlin DSL for build configuration and version catalogs for dependency management.
+
+## Phase 2: Codebase Modernization
 
 ### 2.1 Rewrite Code from Java to Kotlin
 
-**Problem:** Outdated Java code with boilerplate
+**Problem:**
+Java code with excessive boilerplate, lack of null-safety, and less expressive syntax.
 
-**Goal:** Modern, safe, and concise code
+**Goal:**
+- Get more concise and expressive code
+- Use null-safety to eliminate NullPointerException at compile time
+- Apply data classes for automatic generation of equals, hashCode, toString, copy
+- Reduce boilerplate code
+- Use modern language features
+
+**Implementation:**
+Completely rewrite all code from Java to Kotlin, applying idiomatic style (data classes, properties, extension functions, scope functions).
 
 ### 2.2 Implement Type-Safe Configuration
 
-**Problem:** Scattered `@Value` annotations throughout the code
+**Problem:**
+Using `@Value` annotations is a bad practice: lack of type-safety, centralization, and configuration validation.
 
-**Goal:** Centralized and safe configuration
+**Goal:**
+- Ensure type-safety of configuration parameters
+- Create centralized configuration
+- Improve configuration validation at application startup
+- Get IDE autocomplete support
+
+**Implementation:**
+Replace `@Value` annotations with type-safe `@ConfigurationProperties` classes with validation through Bean Validation.
 
 ### 2.3 Implement Structured Logging
 
-**Problem:** Unstructured logs with string concatenation
+**Problem:**
+Lack of logging makes it difficult to diagnose problems and monitor the system.
 
-**Goal:** Machine-readable logs for monitoring
+**Goal:**
+- Ensure system observability
+- Create machine-readable logs for monitoring systems
+- Simplify problem diagnosis and debugging
+- Log important business events with context
+
+**Implementation:**
+Implement structured logging with KotlinLogging and Logstash Logback Encoder, configuring JSON output for machine processing.
 
 ### 2.4 Update Dependencies
 
-**Problem:** Outdated versions of Spring Boot and other libraries
+**Problem:**
+Outdated versions of Spring Boot and other libraries contain known vulnerabilities and don't support new features.
 
-**Goal:** Up-to-date and secure dependencies
+**Goal:**
+- Get security patches
+- Use new library and framework features
+- Improve performance
+- Ensure compatibility with modern tools
 
-## Phase 3
+**Implementation:**
+Update all project dependencies to current versions (Spring Boot, Kotlin, Spring Doc OpenAPI, JJWT, MapStruct, PostgreSQL driver).
+
+## Phase 3: Modular Architecture
 
 ### 3.1 Implement Modular Architecture with Spring Modulith
 
-**Problem:** Monolithic application structure
+**Problem:**
+Monolithic application structure with no explicit boundaries between components makes architecture difficult to understand, increases coupling, and complicates maintenance.
 
-**Goal:** Clear separation of responsibilities
+**Goal:**
+- Create clear separation of responsibilities between modules
+- Ensure compile-time checking of architectural boundaries
+- Improve maintainability through logical code grouping
+- Prepare foundation for possible module extraction into microservices
 
-### 3.2 Split Database into Schemas
+**Implementation:**
+Restructure the application into a modular monolith with Spring Modulith, dividing code into modules with explicit boundaries and public APIs.
 
-**Problem:** Single database schema for the entire system
+### 3.2 Optimize Docker Configuration
 
-**Goal:** Data isolation and reduced coupling
+**Problem:**
+Complex local build and run process requiring installation of additional tools (Java, Gradle), which slows down onboarding and complicates project demonstration.
 
-### 3.3 Optimize Docker Configuration
+**Goal:**
+- Enable running the entire stack with a single `docker-compose up` command
+- Eliminate the need for local Java/Kotlin/Gradle installation
+- Simplify onboarding for new developers
+- Ensure environment uniformity
 
-**Problem:** Complex local build and run process requiring installation of additional tools
+**Implementation:**
+Create optimized Docker configuration with multi-stage Dockerfile and docker-compose for running the full stack (database, migrations, application).
 
-**Goal:** Run the entire system with a single `docker-compose up` command without needing Java/Kotlin environment installed locally
+### 3.3 Update Documentation after Refactoring
+
+**Problem:**
+After refactoring, documentation becomes outdated and doesn't reflect the current project state.
+
+**Goal:**
+- Ensure documentation matches the actual code state
+- Document new modular architecture
+- Update development and deployment instructions
+- Describe changes in configuration and dependencies
+
+**Implementation:**
+Update all project documentation (README, instructions, API documentation) in accordance with changes made during refactoring.
