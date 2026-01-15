@@ -18,6 +18,28 @@ a Java/Spring Boot application for managing resource production, storage, and tr
 
 ---
 
+## Table of content
+
+### Refactoring Plan
+
+**Phase 1: Infrastructure Preparation**
+- [1.1 Extract OpenAPI from code](#11-extract-openapi-from-code)
+- [1.2 Extract Database Migrations from Application](#12-extract-database-migrations-from-application)
+- [1.3 Migrate Build System to Gradle](#13-migrate-build-system-to-gradle)
+
+**Phase 2: Codebase Modernization**
+- [2.1 Rewrite Code from Java to Kotlin](#21-rewrite-code-from-java-to-kotlin)
+- [2.2 Implement Type-Safe Configuration](#22-implement-type-safe-configuration)
+- [2.3 Implement Structured Logging](#23-implement-structured-logging)
+- [2.4 Update Dependencies](#24-update-dependencies)
+
+**Phase 3: Modular Architecture**
+- [3.1 Implement Modular Architecture with Spring Modulith](#31-implement-modular-architecture-with-spring-modulith)
+- [3.2 Optimize Docker Configuration](#32-optimize-docker-configuration)
+- [3.3 Update Documentation after Refactoring](#33-update-documentation-after-refactoring)
+
+---
+
 # Refactoring Plan
 
 ## Phase 1: Infrastructure Preparation
