@@ -381,8 +381,8 @@ Updated all project dependencies to current versions to get security fixes, new 
 
 ### What Was Done
 
-- Updated Spring Boot to version 3.3.12
-- Updated Kotlin to version 2.2.21
+- Updated Spring Boot to version 4.0.1
+- Updated Kotlin to version 2.3.0
 - Updated libraries:
   - Spring Doc OpenAPI
   - JJWT (JWT library)
@@ -395,7 +395,7 @@ Updated all project dependencies to current versions to get security fixes, new 
 ### Value Delivered
 
 - **Security**: Eliminated known vulnerabilities in old library versions
-- **New Features**: Access to new features in Spring Boot 3.3.12 and Kotlin 2.2.21
+- **New Features**: Access to new features in Spring Boot 4.0.1 and Kotlin 2.3.0
 - **Performance Optimization**: New versions contain optimizations and improvements
 - **Long-term Support**: Current versions receive updates longer
 - **Compatibility**: Project is compatible with modern tools and libraries
